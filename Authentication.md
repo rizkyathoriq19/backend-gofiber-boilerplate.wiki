@@ -1,0 +1,81 @@
+## Login
+
+- URL
+
+```
+POST: /api/v1/auth/login
+```
+
+- PAYLOAD
+
+```
+{
+  "email": "user@example.com",
+  "name": "John Doe",
+  "password": "password123"
+}
+
+```
+
+- Response
+
+```
+Body:
+{
+  "code": 200,
+  "data": {
+    "access_token": "eyJhbGciOiJIUzI1NiIs...",
+    "expires_in": 86400,
+    "refresh_token": "eyJhbGciOiJIUzI1NiIs...",
+    "token_type": "Bearer"
+  },
+  "message": "Operation successful",
+  "success": true,
+  "timestamp": "string"
+}
+```
+
+## REGISTER
+
+- URL
+
+```
+POST: /api/v1/auth/register
+```
+
+- PAYLOAD
+
+```
+{
+  "email": "user@example.com",
+  "name": "John Doe",
+  "password": "password123"
+}
+
+```
+
+- Response
+
+```
+Body:
+{
+  "code": 200,
+  "data": {
+    "access_token": "eyJhbGciOiJIUzI1NiIs...",
+    "expires_in": 86400,
+    "refresh_token": "eyJhbGciOiJIUzI1NiIs...",
+    "token_type": "Bearer",
+    "user": {
+      "created_at": "string",
+      "email": "john@example.com",
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "name": "John Doe",
+      "role": "user",
+      "updated_at": "string"
+    }
+  },
+  "message": "Operation successful",
+  "success": true,
+  "timestamp": "string"
+}
+```
