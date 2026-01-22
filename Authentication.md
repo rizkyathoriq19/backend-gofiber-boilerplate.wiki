@@ -10,7 +10,7 @@ POST: /api/v1/auth/login
 
 ```
 {
-  "email": "user@example.com",
+  "email": "superadmin@example.com",
   "password": "password123"
 }
 
@@ -46,7 +46,7 @@ POST: /api/v1/auth/register
 
 ```
 {
-  "email": "user@example.com",
+  "email": "patient@example.com",
   "name": "John Doe",
   "password": "password123"
 }
@@ -66,10 +66,10 @@ Body:
     "token_type": "Bearer",
     "user": {
       "created_at": "string",
-      "email": "john@example.com",
+      "email": "patient@example.com",
       "id": "550e8400-e29b-41d4-a716-446655440000",
       "name": "John Doe",
-      "role": "user",
+      "role": "patient",
       "updated_at": "string"
     }
   },
@@ -159,7 +159,7 @@ Body:
   "code": 200,
   "data": {
     "created_at": "string",
-    "email": "john@example.com",
+    "email": "patient@example.com",
     "id": "550e8400-e29b-41d4-a716-446655440000",
     "name": "John Doe",
     "role": "patient",
