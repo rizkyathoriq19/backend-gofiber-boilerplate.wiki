@@ -71,7 +71,6 @@ GET: /api/v1/super-admin/roles
   "description": "Content moderator",
   "name": "moderator"
 }
-
 ```
 
 - Response
