@@ -11,7 +11,6 @@ POST: /api/v1/auth/login
 ```
 {
   "email": "user@example.com",
-  "name": "John Doe",
   "password": "password123"
 }
 
@@ -76,6 +75,98 @@ Body:
   },
   "message": "Operation successful",
   "success": true,
+  "timestamp": "string"
+}
+```
+
+## REFRESH TOKEN
+
+- URL
+
+```
+POST: /api/v1/auth/register
+```
+
+- PAYLOAD
+
+```
+{
+  "refresh_token": "eyJhbGciOiJIUzI1NiIs..."
+}
+
+```
+
+- Response
+
+```
+Body:
+{
+  "code": 200,
+  "data": {
+    "access_token": "eyJhbGciOiJIUzI1NiIs...",
+    "expires_in": 86400,
+    "refresh_token": "eyJhbGciOiJIUzI1NiIs...",
+    "token_type": "Bearer"
+  },
+  "message": "Operation successful",
+  "status": true,
+  "timestamp": "string"
+}
+```
+
+## LOGOUT
+
+- URL
+
+```
+POST: /api/v1/auth/logout
+```
+
+```
+Authentication: Bearer <Token>
+```
+
+- Response
+
+```
+Body:
+{
+  "code": 200,
+  "data": "string",
+  "message": "Operation successful",
+  "status": true,
+  "timestamp": "string"
+}
+```
+
+## GET PROFILE
+
+- URL
+
+```
+GET: /api/v1/auth/profile
+```
+
+```
+Authentication: Bearer <Token>
+```
+
+- Response
+
+```
+Body:
+{
+  "code": 200,
+  "data": {
+    "created_at": "string",
+    "email": "john@example.com",
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "John Doe",
+    "role": "user",
+    "updated_at": "string"
+  },
+  "message": "Operation successful",
+  "status": true,
   "timestamp": "string"
 }
 ```
