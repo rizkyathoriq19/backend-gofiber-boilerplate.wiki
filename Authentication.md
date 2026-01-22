@@ -58,7 +58,7 @@ POST: /api/v1/auth/register
 ```
 Body:
 {
-  "code": 200,
+  "code": 201,
   "data": {
     "access_token": "eyJhbGciOiJIUzI1NiIs...",
     "expires_in": 86400,
