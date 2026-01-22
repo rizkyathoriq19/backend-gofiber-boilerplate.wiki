@@ -1,4 +1,4 @@
-## LOGIN
+## Login
 
 - URL
 
@@ -34,7 +34,7 @@ Body:
 }
 ```
 
-## REGISTER
+## Register
 
 - URL
 
@@ -79,7 +79,7 @@ Body:
 }
 ```
 
-## REFRESH TOKEN
+## Refresh Token
 
 - URL
 
@@ -114,7 +114,7 @@ Body:
 }
 ```
 
-## LOGOUT
+## Logout
 
 - URL
 
@@ -139,7 +139,7 @@ Body:
 }
 ```
 
-## GET PROFILE
+## Get Profiles
 
 - URL
 
