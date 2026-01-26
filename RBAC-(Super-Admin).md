@@ -680,20 +680,15 @@ POST: /api/v1/super-admin/roles/permissions/bulk
   "assignments": [
     {
       "role_uuid": "550e8400-e29b-41d4-a716-446655440000",
-      "permissions": [
-        {
-          "resource": "alerts",
-          "action": "read"
-        }
+      "permission_uuids": [
+        "770e8400-e29b-41d4-a716-446655440002",
+        "880e8400-e29b-41d4-a716-446655440003"
       ]
     },
     {
       "role_uuid": "660e8400-e29b-41d4-a716-446655440001",
-      "permissions": [
-        {
-          "resource": "users",
-          "action": "read"
-        }
+      "permission_uuids": [
+        "770e8400-e29b-41d4-a716-446655440002"
       ]
     }
   ]
@@ -706,7 +701,7 @@ POST: /api/v1/super-admin/roles/permissions/bulk
 {
   "code": 200,
   "data": null,
-  "message": "Bulk permissions added successfully",
+  "message": "Permissions added to roles successfully",
   "status": true,
   "timestamp": "2026-01-26T10:26:00Z"
 }
@@ -729,15 +724,10 @@ PUT: /api/v1/super-admin/roles/permissions/bulk
   "assignments": [
     {
       "role_uuid": "550e8400-e29b-41d4-a716-446655440000",
-      "permissions": [
-        {
-          "resource": "alerts",
-          "action": "read"
-        },
-        {
-          "resource": "alerts",
-          "action": "write"
-        }
+      "permission_uuids": [
+        "770e8400-e29b-41d4-a716-446655440002",
+        "880e8400-e29b-41d4-a716-446655440003",
+        "990e8400-e29b-41d4-a716-446655440004"
       ]
     }
   ]
@@ -750,7 +740,7 @@ PUT: /api/v1/super-admin/roles/permissions/bulk
 {
   "code": 200,
   "data": null,
-  "message": "Bulk role permissions updated successfully",
+  "message": "All role permissions updated successfully",
   "status": true,
   "timestamp": "2026-01-26T10:26:00Z"
 }
@@ -773,10 +763,8 @@ DELETE: /api/v1/super-admin/roles/permissions/bulk
   "assignments": [
     {
       "role_uuid": "550e8400-e29b-41d4-a716-446655440000",
-      "permissions": [
-        {
-          "uuid": "770e8400-e29b-41d4-a716-446655440002"
-        }
+      "permission_uuids": [
+        "770e8400-e29b-41d4-a716-446655440002"
       ]
     }
   ]
@@ -789,7 +777,7 @@ DELETE: /api/v1/super-admin/roles/permissions/bulk
 {
   "code": 200,
   "data": null,
-  "message": "Bulk permissions removed successfully",
+  "message": "Permissions removed from roles successfully",
   "status": true,
   "timestamp": "2026-01-26T10:26:00Z"
 }
