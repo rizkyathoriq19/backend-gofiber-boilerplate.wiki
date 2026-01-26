@@ -2,7 +2,7 @@
 
 API endpoints untuk Role-Based Access Control (RBAC) module.
 
-> **Authorization:** Semua endpoint membutuhkan `Bearer Token` dan role `super_admin`
+> **Authorization:** Semua endpoint membutuhkan `Bearer Token` dan permission `roles:read`, `roles:write`, atau `roles:delete` (biasanya dimiliki oleh `super_admin` dan `manager`).
 
 ---
 
@@ -13,7 +13,7 @@ API endpoints untuk Role-Based Access Control (RBAC) module.
 - URL
 
 ```
-GET: /api/v1/super-admin/permissions
+GET: /api/v1/rbac/permissions
 ```
 
 - Response
@@ -52,7 +52,7 @@ GET: /api/v1/super-admin/permissions
 - URL
 
 ```
-GET: /api/v1/super-admin/permissions/{uuid}
+GET: /api/v1/rbac/permissions/{uuid}
 ```
 
 - Parameters
@@ -99,7 +99,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-POST: /api/v1/super-admin/permissions
+POST: /api/v1/rbac/permissions
 ```
 
 - Payload
@@ -173,7 +173,7 @@ POST: /api/v1/super-admin/permissions
 - URL
 
 ```
-PUT: /api/v1/super-admin/permissions/{uuid}
+PUT: /api/v1/rbac/permissions/{uuid}
 ```
 
 - Parameters
@@ -217,7 +217,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-DELETE: /api/v1/super-admin/permissions/{uuid}
+DELETE: /api/v1/rbac/permissions/{uuid}
 ```
 
 - Parameters
@@ -247,7 +247,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-GET: /api/v1/super-admin/roles
+GET: /api/v1/rbac/roles
 ```
 
 - Response
@@ -264,8 +264,8 @@ GET: /api/v1/super-admin/roles
     },
     {
       "uuid": "660e8400-e29b-41d4-a716-446655440001",
-      "name": "admin",
-      "description": "Administrator role",
+      "name": "manager",
+      "description": "Manager role",
       "created_at": "2026-01-26T10:00:00Z"
     }
   ],
@@ -282,7 +282,7 @@ GET: /api/v1/super-admin/roles
 - URL
 
 ```
-GET: /api/v1/super-admin/roles/permissions
+GET: /api/v1/rbac/roles/permissions
 ```
 
 - Response
@@ -329,7 +329,7 @@ GET: /api/v1/super-admin/roles/permissions
 - URL
 
 ```
-GET: /api/v1/super-admin/roles/{uuid}
+GET: /api/v1/rbac/roles/{uuid}
 ```
 
 - Parameters
@@ -362,7 +362,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-POST: /api/v1/super-admin/roles
+POST: /api/v1/rbac/roles
 ```
 
 - Payload
@@ -398,7 +398,7 @@ POST: /api/v1/super-admin/roles
 - URL
 
 ```
-PUT: /api/v1/super-admin/roles/{uuid}
+PUT: /api/v1/rbac/roles/{uuid}
 ```
 
 - Parameters
@@ -440,7 +440,7 @@ uuid=990e8400-e29b-41d4-a716-446655440004
 - URL
 
 ```
-DELETE: /api/v1/super-admin/roles/{uuid}
+DELETE: /api/v1/rbac/roles/{uuid}
 ```
 
 - Parameters
@@ -482,7 +482,7 @@ uuid=990e8400-e29b-41d4-a716-446655440004
 - URL
 
 ```
-GET: /api/v1/super-admin/roles/{uuid}/permissions
+GET: /api/v1/rbac/roles/{uuid}/permissions
 ```
 
 - Parameters
@@ -527,7 +527,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-POST: /api/v1/super-admin/roles/{uuid}/permissions
+POST: /api/v1/rbac/roles/{uuid}/permissions
 ```
 
 - Parameters
@@ -587,7 +587,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-PUT: /api/v1/super-admin/roles/{uuid}/permissions
+PUT: /api/v1/rbac/roles/{uuid}/permissions
 ```
 
 - Parameters
@@ -628,7 +628,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-DELETE: /api/v1/super-admin/roles/{uuid}/permissions
+DELETE: /api/v1/rbac/roles/{uuid}/permissions
 ```
 
 - Parameters
@@ -670,7 +670,7 @@ uuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-POST: /api/v1/super-admin/roles/permissions/bulk
+POST: /api/v1/rbac/roles/permissions/bulk
 ```
 
 - Payload
@@ -714,7 +714,7 @@ POST: /api/v1/super-admin/roles/permissions/bulk
 - URL
 
 ```
-PUT: /api/v1/super-admin/roles/permissions/bulk
+PUT: /api/v1/rbac/roles/permissions/bulk
 ```
 
 - Payload
@@ -753,7 +753,7 @@ PUT: /api/v1/super-admin/roles/permissions/bulk
 - URL
 
 ```
-DELETE: /api/v1/super-admin/roles/permissions/bulk
+DELETE: /api/v1/rbac/roles/permissions/bulk
 ```
 
 - Payload
@@ -792,7 +792,7 @@ DELETE: /api/v1/super-admin/roles/permissions/bulk
 - URL
 
 ```
-GET: /api/v1/super-admin/users/{userUuid}/roles
+GET: /api/v1/rbac/users/{userUuid}/roles
 ```
 
 - Parameters
@@ -830,7 +830,7 @@ userUuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-POST: /api/v1/super-admin/users/{userUuid}/roles
+POST: /api/v1/rbac/users/{userUuid}/roles
 ```
 
 - Parameters
@@ -866,7 +866,7 @@ userUuid=550e8400-e29b-41d4-a716-446655440000
 - URL
 
 ```
-DELETE: /api/v1/super-admin/users/{userUuid}/roles/{roleUuid}
+DELETE: /api/v1/rbac/users/{userUuid}/roles/{roleUuid}
 ```
 
 - Parameters
