@@ -1,12 +1,13 @@
 # Staff Management API
 
-Complete API documentation for the Staff Management module.
+Complete API documentation for the Staff Management module with building-based room assignment authorization.
 
 ## Table of Contents
 - [Staff CRUD Operations](#staff-crud-operations)
 - [Staff Management](#staff-management)
 - [Room Assignments](#room-assignments)
 - [Account Management](#account-management)
+- [Authorization Rules](#authorization-rules)
 - [Common Error Responses](#common-error-responses)
 
 ---
@@ -24,7 +25,7 @@ GET: /api/v1/staff
 - Query Parameters
 
 ```
-type=nurse           # Optional: Filter by staff type (nurse, doctor, manager, admin)
+type=nurse           # Optional: Filter by staff type (nurse, doctor, manager, super_admin, head_nurse)
 department=ICU       # Optional: Filter by department
 shift=morning        # Optional: Filter by shift (morning, afternoon, night, on_call)
 on_duty=true         # Optional: Filter by on-duty status (true/false)
@@ -429,7 +430,7 @@ uuid=660e8400-e29b-41d4-a716-446655440001
 }
 ```
 
-- Response
+- Response (Success)
 
 ```json
 {
@@ -440,6 +441,20 @@ uuid=660e8400-e29b-41d4-a716-446655440001
   "timestamp": "2026-02-03T12:30:00Z"
 }
 ```
+
+- Response (Error - Head Nurse Wrong Building)
+
+```json
+{
+  "code": 400,
+  "error_code": -2001,
+  "message": "Head nurse can only assign staff to rooms in their assigned building",
+  "status": false,
+  "timestamp": "2026-02-03T12:30:00Z"
+}
+```
+
+**Note**: See [Authorization Rules](#authorization-rules) for building-based authorization details.
 
 ---
 
@@ -469,6 +484,8 @@ roomId=880e8400-e29b-41d4-a716-446655440003
   "timestamp": "2026-02-03T12:35:00Z"
 }
 ```
+
+**Note**: Same authorization rules apply as Assign Staff to Room.
 
 ---
 
@@ -564,6 +581,154 @@ uuid=660e8400-e29b-41d4-a716-446655440001
 
 ---
 
+# Authorization Rules
+
+## Staff Types
+
+| Type | Value | Description |
+|------|-------|-------------|
+| **Nurse** | `nurse` | Regular nursing staff |
+| **Doctor** | `doctor` | Medical doctors |
+| **Manager** | `manager` | Hospital managers |
+| **Super Admin** | `super_admin` | System administrators |
+| **Head Nurse** | `head_nurse` | Nursing supervisors |
+
+---
+
+## Room Assignment Authorization
+
+### Permission Required
+
+All room assignment operations require `staff:write` permission.
+
+### Role-Based Authorization
+
+| Role | Can Assign/Remove Nurses? | Scope |
+|------|--------------------------|-------|
+| **super_admin** | ✅ Yes | All rooms in all buildings |
+| **manager** | ✅ Yes | All rooms in all buildings |
+| **head_nurse** | ✅ Yes | Only rooms in buildings they manage* |
+| **nurse** | ❌ No | - |
+| **doctor** | ❌ No | - |
+
+### Building-Based Authorization for Head Nurse
+
+**How it works:**
+
+1. Head nurses are assigned to specific rooms via `staff_room_assignments` table
+2. When assigning/removing a nurse, the system checks if the head nurse has **any room assignment** in the **same building** as the target room
+3. If yes → Assignment allowed ✅
+4. If no → Assignment denied ❌
+
+**Example Scenario:**
+
+```
+Head Nurse: Jane Smith
+Assigned Rooms: 
+  - Room 101 (Building A, Floor 1)
+  - Room 105 (Building A, Floor 1)
+
+Target Room: Room 102 (Building A, Floor 1)
+Result: ✅ ALLOWED (same building)
+
+Target Room: Room 201 (Building B, Floor 2)
+Result: ❌ DENIED (different building)
+```
+
+**Error Response:**
+
+```json
+{
+  "code": 400,
+  "error_code": -2001,
+  "message": "Head nurse can only assign staff to rooms in their assigned building",
+  "status": false,
+  "timestamp": "2026-02-04T13:00:00Z"
+}
+```
+
+---
+
+## Example Workflow
+
+### 1. Create Head Nurse
+
+```http
+POST /api/v1/staff
+Content-Type: application/json
+Authorization: Bearer {admin_token}
+
+{
+  "user_id": "user-uuid",
+  "employee_id": "HN001",
+  "type": "head_nurse",
+  "department": "Nursing",
+  "shift": "morning",
+  "phone": "+628123456789"
+}
+```
+
+### 2. Assign Head Nurse to Room in Building A
+
+```http
+POST /api/v1/staff/{head_nurse_uuid}/rooms
+Content-Type: application/json
+Authorization: Bearer {admin_token}
+
+{
+  "room_id": "room-101-uuid",  // Room 101 in Building A
+  "is_primary": true
+}
+```
+
+### 3. Head Nurse Assigns Nurse to Same Building (✅ Success)
+
+```http
+POST /api/v1/staff/{nurse_uuid}/rooms
+Content-Type: application/json
+Authorization: Bearer {head_nurse_token}
+
+{
+  "room_id": "room-102-uuid",  // Room 102 in Building A
+  "is_primary": false
+}
+```
+
+Response:
+```json
+{
+  "code": 200,
+  "data": null,
+  "message": "Staff successfully assigned to room",
+  "status": true
+}
+```
+
+### 4. Head Nurse Assigns Nurse to Different Building (❌ Denied)
+
+```http
+POST /api/v1/staff/{nurse_uuid}/rooms
+Content-Type: application/json
+Authorization: Bearer {head_nurse_token}
+
+{
+  "room_id": "room-201-uuid",  // Room 201 in Building B
+  "is_primary": false
+}
+```
+
+Response:
+```json
+{
+  "code": 400,
+  "error_code": -2001,
+  "message": "Head nurse can only assign staff to rooms in their assigned building",
+  "status": false
+}
+```
+
+---
+
 # Common Error Responses
 
 ## 401 Unauthorized
@@ -631,7 +796,7 @@ uuid=660e8400-e29b-41d4-a716-446655440001
     },
     {
       "field": "type",
-      "message": "Type must be one of: nurse, doctor, manager, admin"
+      "message": "Type must be one of: nurse, doctor, manager, super_admin, head_nurse"
     }
   ],
   "message": "Validation failed",
@@ -663,7 +828,7 @@ uuid=660e8400-e29b-41d4-a716-446655440001
 | `uuid` | string | Staff unique identifier |
 | `user_uuid` | string | Associated user account UUID |
 | `employee_id` | string | Employee identification number |
-| `type` | string | Staff type: `nurse`, `doctor`, `manager`, `admin` |
+| `type` | string | Staff type: `nurse`, `doctor`, `manager`, `super_admin`, `head_nurse` |
 | `department` | string | Department name |
 | `shift` | string | Work shift: `morning`, `afternoon`, `night`, `on_call` |
 | `on_duty` | boolean | Current on-duty status |
@@ -675,9 +840,11 @@ uuid=660e8400-e29b-41d4-a716-446655440001
 | `user_role` | string | User's system role |
 | `user_is_active` | boolean | User account active status |
 | `user_last_login` | string | Last login timestamp (ISO 8601, optional) |
-| `roles` | array | RBAC roles assigned to user (currently empty) |
+| `roles` | array | RBAC roles assigned to user |
 
-## Permissions Required
+---
+
+# Permissions Required
 
 | Endpoint | Permission |
 |----------|------------|
@@ -689,9 +856,11 @@ uuid=660e8400-e29b-41d4-a716-446655440001
 | PUT /staff/:uuid | `staff:write` |
 | PUT /staff/:uuid/shift | `staff:write` |
 | POST /staff/:uuid/toggle-duty | `staff:write` |
-| POST /staff/:uuid/rooms | `staff:write` |
+| POST /staff/:uuid/rooms | `staff:write` + role-based authorization |
 | POST /staff/:uuid/activate | `staff:write` |
 | POST /staff/:uuid/deactivate | `staff:write` |
 | POST /staff/:uuid/reset-password | `staff:write` |
 | DELETE /staff/:uuid | `staff:delete` |
-| DELETE /staff/:uuid/rooms/:roomId | `staff:write` |
+| DELETE /staff/:uuid/rooms/:roomId | `staff:write` + role-based authorization |
+
+**Note**: Room assignment endpoints have additional role-based authorization checks. See [Authorization Rules](#authorization-rules) for details.
